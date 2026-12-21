@@ -1,0 +1,3 @@
+project_id = "dose-certa"
+[functions.dose-certa]
+verify_jwt = false

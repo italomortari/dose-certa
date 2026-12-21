@@ -1,0 +1,51 @@
+#tracking{color:#281154;scroll-margin-top:82px;font-size:13px}
+#tracking button,#trackDialog button,#fullLog summary{cursor:pointer}
+#tracking button:focus-visible,#tracking select:focus-visible{outline:3px solid #b788f1}
+#tracking .block14,#fullLog{padding:16px;border-radius:21px;background:white;box-shadow:0 4px 16px #29124d0a;border:1px solid #ece6f3;margin:12px 0}
+#tracking h3,#fullLog summary{font-weight:750;font-size:15px;color:#281154}
+#tracking p,#tracking small,#trackDialog .hint{font-size:11.5px;color:#685d78;line-height:1.55}
+#tracking .summary14{background:linear-gradient(125deg,#321458,#6732aa);color:white;border-radius:22px;padding:17px;position:relative;overflow:hidden}
+#tracking .summary14:before{position:absolute;content:'';width:168px;height:168px;border:26px solid #ffffff0c;right:-44px;top:-62px;border-radius:100%;pointer-events:none}
+#tracking .summary14 p{color:#efe6ff}
+#tracking .summary14 b{font-size:22px;display:block;letter-spacing:-.6px;margin:3px 0}
+#tracking .summary14 button{border-top:1px solid #ffffff30;width:100%;text-align:left;font-size:12px;padding-top:11px;margin-top:12px;font-weight:600}
+#tracking .between,#trackDialog .between{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#tracking .actions14{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#tracking .actions14 button{background:white;font-size:12px;font-weight:650;border:1px solid #e9dff2;border-radius:16px;padding:12px 3px}
+.actions14 i{display:grid;width:32px;height:32px;place-items:center;font-style:normal;margin:0 auto 6px;border-radius:12px;background:#e9dcff;color:#56298a;font-size:19px}
+.actions14 button:nth-child(2) i{color:#176e69;background:#d8f5ec}
+.actions14 button:nth-child(3) i{background:#fff0d9;color:#a55619}
+#tracking .add14{padding:9px 12px;border-radius:12px;background:#6830a8;color:white;font-weight:650;font-size:12px}
+#tracking select,#trackDialog select{border:1px solid #e5ddee;background:#faf8ff;padding:10px;border-radius:12px;font-size:12px;width:100%;min-width:0;display:block;margin:10px 0}
+#tracking .tabs14{display:flex;background:#f4f0fa;padding:4px;border-radius:12px;gap:3px;margin:11px 0}
+#tracking .tabs14 button{flex:1;font-size:11px;font-weight:600;padding:8px 0;border-radius:9px;color:#685978}
+#tracking .tabs14 [aria-pressed=true]{background:white;color:#6829a6;box-shadow:0 1px 5px #33125620}
+#tracking .stats14{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#tracking .stats14 strong{font-weight:750;font-size:clamp(13px,4vw,17px);letter-spacing:-.4px;display:block;overflow-wrap:anywhere}
+#tracking .stats14 div:last-child strong{color:#6625a9}
+#tracking .line14{border-top:1px solid #eee8f4;padding:10px 0;overflow-wrap:anywhere}
+#tracking .line14 b{font-size:12px}
+#tracking .plain14{color:#6325a5;font-weight:650;font-size:12px;padding:7px 5px}
+#tracking summary,#trackDialog summary{cursor:pointer;font-size:13px;font-weight:650;padding:6px 0}
+#tracking .compare14{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;font-size:11px;padding:8px 0;border-top:1px solid #eee9f5}
+#tracking .compare14>*:not(:first-child){text-align:right}
+#tracking canvas{display:block;width:100%;height:132px;touch-action:pan-y}
+#tracking .date14{text-align:center;font-weight:600;color:#66369b}
+#trackDialog fieldset{margin:12px 0;border:0;min-width:0;padding:0}
+#trackDialog fieldset legend{font-weight:700;font-size:14px}
+#trackDialog .dc-row label{font-size:11.5px;display:flex;flex-direction:column;justify-content:flex-end;margin-top:5px;min-width:0}
+#trackDialog input[type=range]{accent-color:#6830a8;padding:0}
+#trackDialog input{font-weight:500}
+#trackDialog .foot14{position:sticky;bottom:-20px;background:white;padding:6px 0 10px}
+#trackDialog .foot14 button{margin:3px 0}
+#trackDialog #trackError{color:#9c2940;margin:3px 0}
+#fullLog{padding:13px}
+#fullLog>summary{padding:4px}
+#tracking .bar14{height:6px;background:#eee6f7;border-radius:5px;margin:7px 0}
+.bar14 span{display:block;height:100%;background:#8651bc;border-radius:5px}
+#tracking .saved14{background:#def7ec;color:#145d47;padding:10px 14px;border-radius:12px;margin:8px 0;font-weight:600}
+
+#tracking #prev14,#tracking #nextPoint14{font:24px/1 system-ui;padding:6px;width:38px;border-radius:12px;background:#f5effb}
+#tracking button:disabled{opacity:.45}
+#tracking .compare14{grid-template-columns:1.3fr 1fr 1fr}
+#tracking .compare14>*{min-width:0;overflow-wrap:anywhere}

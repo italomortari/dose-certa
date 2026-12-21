@@ -1,0 +1,59 @@
+[hidden]{display:none!important}
+body:has(.dc-sheet[open]){overflow:hidden}
+dialog.dc-sheet{padding:0;border:none;background:white;border-radius:25px;width:min(424px,calc(100% - 24px));margin:auto;max-height:90dvh;max-width:none;overscroll-behavior:contain;box-shadow:0 22px 80px #14072a4d;color:#281154}
+.dc-sheet::backdrop{background:#160930a8;backdrop-filter:blur(3px)}
+.dc-sheet .dc-card{margin:0;padding:20px;border:0;box-shadow:none}
+.dc-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dc-sheet-head h2{font-size:20px;line-height:1.3;font-weight:800;letter-spacing:-.5px;margin:0}
+.dc-sheet-head button{width:36px;height:36px;flex:none;border-radius:50%;background:#f4eef9;color:#613394;font-size:24px;line-height:1;border:none}
+.dc-sheet .dc-card p{margin:10px 0;color:#574967;line-height:1.5;font-size:13px}
+.dc-sheet .dc-card p.fine{font-size:11.5px;color:#625671}
+.dc-sheet .dc-card p[role=status]:not(:empty),#proAccessStatus{border-radius:12px;padding:11px;background:#f8f4fc;color:#512488;font-weight:600;font-size:12px}
+.dc-sheet .dc-card p:empty{display:none}
+.dc-sheet .dc-button,#networkPanel .dc-button{min-height:46px;font-size:14px}
+.dc-sheet .dc-card label{font-size:13px;margin:12px 0 0}
+.dc-sheet .dc-card textarea{width:100%;display:block;border:1px solid #ddd2e9;padding:10px;border-radius:12px;resize:vertical;margin-top:5px}
+.dc-sheet details{margin-top:14px;border-radius:12px;background:#f8f4fc;padding:12px}
+.dc-sheet summary{font-weight:700;font-size:12px;cursor:pointer;color:#6830a8}
+.dc-sheet .dc-card .dc-accept{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;margin:12px 0}
+.dc-accept input{flex:none;width:18px;height:18px}
+.dc-sheet button,.dc-link{cursor:pointer}
+.dc-sheet button:disabled,#networkPanel button:disabled{opacity:.65;cursor:default}
+.dc-link{color:#652ca6;border:0;background:transparent;font-size:13px;padding:10px 0;font-weight:700;width:100%}
+.dc-segment,.prices{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:15px 0}
+.dc-segment{background:#f4effa;border-radius:14px;padding:4px}
+.dc-segment button{min-width:0;color:#5d5172;border-radius:11px;font-size:12px;padding:11px 1px;font-weight:700;background:transparent;border:0}
+.dc-segment button[aria-pressed=true]{background:white;color:#632aaa;box-shadow:0 2px 6px #2c125423}
+.offer-top{background:linear-gradient(118deg,#371668,#7040b0);color:white;border-radius:18px;padding:17px}
+.offer-top b{font-size:22px;line-height:1.25;letter-spacing:-.4px}
+.dc-sheet .dc-card .offer-top p{color:#f3eaff;font-size:12.5px;margin:6px 0 0}
+.prices{gap:10px}
+.prices button{min-width:0;padding:13px 10px;text-align:left;border:1px solid #e4d9ee;background:white;border-radius:16px;color:#281154}
+.prices button[aria-pressed=true]{border-color:#7034b2;box-shadow:0 0 0 1px #7034b2;background:#f8f3ff}
+.prices span{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}
+.prices em{font-style:normal;background:#ffecbd;color:#753c00;padding:2px 5px;font-size:10px;border-radius:8px}
+.prices b{display:block;font-size:clamp(18px,5.4vw,22px);margin:10px 0 0;letter-spacing:-.6px}
+.prices small{font-size:11px;font-weight:500;color:#665678;letter-spacing:0}
+header #userGreeting{max-width:clamp(110px,36vw,190px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5f407c;margin:3px 0 0;font-size:11px;font-weight:600}
+header img[alt="Ícone Dose Certa"]{height:38px;width:38px;object-fit:contain}
+header h1{margin:0;font-size:16px}
+header{gap:6px}
+#networkPanel{scroll-margin-top:90px}
+#networkPanel h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+#networkPanel h3 span{color:#6830a8;font-size:13px}
+#networkPanel p{margin-bottom:9px}
+#homeAccess{font-size:12px;line-height:1.6;padding:14px;border-radius:16px;background:#f1eafa;color:#402264}
+#homeAccess button{color:#592193;display:block;font-weight:700;margin-top:5px;text-align:left;border:0;background:none;padding:0}
+#homeAccess button:empty{display:none}
+#homeAccountCTA{border:1px solid #ffffff60;border-radius:12px;background:#ffffff1a;color:white;padding:11px 6px;font-size:13px;width:100%;font-weight:700}
+#menuProfileName{overflow-wrap:anywhere}
+.dc-nav button[data-tab=medicamentos] span{font-size:clamp(8px,2.1vw,10px);letter-spacing:-.22px}
+@media(max-width:419px){.dc-nav button[data-tab=medicamentos] span{font-size:0}.dc-nav button[data-tab=medicamentos] span:after{content:"Medic.";font-size:9px}}
+@media(max-width:359px){.dc-sheet .dc-card{padding:14px}.prices button{padding:10px 7px}.prices small{font-size:10px}header #userGreeting{max-width:105px}}
+.brand-symbol{width:36px;height:36px;overflow:hidden;flex:none;position:relative;border-radius:10px}
+.brand-symbol img{position:absolute;width:117px;height:117px;max-width:none;top:-39px;left:-8px}
+#homeHeading{overflow-wrap:anywhere}
+#homeStats>div{padding:10px 7px}
+#homeStats span{display:block;line-height:1.4}
+#homeMain{padding:13px 8px}
+#homeAccountCTA{margin-top:9px}
