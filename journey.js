@@ -1,25 +1,26 @@
-const tools15=[['calendar','Calendário','Datas e registros','calendar-days'],['stock','Estoque','Itens disponíveis','package'],['photos','Fotos','Comparar datas','images'],['community','Comunidade','Grupos e conquistas','users']];
+const tools15=[['calendar','Calendário','Datas e registros','calendar-days'],['stock','Estoque','Itens disponíveis','package'],['photos','Fotos','Comparar datas','images']];
 const glyphs15=['M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M9 15h1 M14 15h1','M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 4l9 5','M6 3h15v14H6z M3 7v14h14 M6 14l5-5 4 4 3-3 3 3 M16 7h.2','M3 20v-2a6 5 0 0 1 12 0v2 M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M16 4a3 3 0 0 1 0 6 M17 13q5 1 4 7'];
 const dock15=()=>'<div class="dock15">'+tools15.map(([id,name,detail],i)=>`<button onclick="open15('${id}')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.85"><path d="${glyphs15[i]}"/></svg><span>${name}<small>${detail}</small></span></button>`).join('')+'</div>';
 const day15=()=>local14().slice(0,10);
-let selected15='',group15=0,epoch15=0,owner15='',urls15=[],capiIndex=0;
+let selected15='',group15=0,epoch15=0,owner15='',urls15=[],kingIndex=0;
 const key15=part=>'dc15.'+part+'.'+owner15;
 function mascot15(){
- const messages=['Oi, sou a Capi! Toque em mim para ver outras dicas.','No Diário, toque em + Exame para acompanhar a bioimpedância.','O calendário reúne seus registros e os lembretes agendados.','Em Fotos, escolha duas datas para comparar seus registros.'];
- const el=byId('capiText');el.hidden=false;el.textContent=messages[capiIndex++%messages.length];
+ const messages=['Oi, sou o King! Toque em mim para ver outras dicas.','No Diário, toque em + Exame para acompanhar a bioimpedância.','O calendário reúne seus registros e os lembretes agendados.','Em Fotos, escolha duas datas para comparar seus registros.'];
+ byId('king').querySelector('.king-pose').dataset.pose=String((kingIndex+1)%4);
+ const el=byId('kingText');el.hidden=false;el.textContent=messages[kingIndex++%messages.length];
 }
 function release15(){urls15.forEach(u=>URL.revokeObjectURL(u));urls15=[]}
 function end15(){
  epoch15++;release15();owner15='';const dialog=byId('journeyDialog');dialog.close();dialog.replaceChildren();
- byId('capiText').hidden=true;
+ byId('kingText').hidden=true;
 }
 function current15(n){return n===epoch15&&entitled()&&member.id===owner15&&byId('journeyDialog').open}
-function open15(id){
+function open15(id){if(id==='community')return switchTab('feed');
  if(!requirePro())return;
  end15();owner15=member.id;selected15=day15();group15=0;
  const d=byId('journeyDialog');
  d.innerHTML=`<div class="dc-card"><div class="dc-sheet-head"><h2 id="title15">${tools15.find(t=>t[0]===id)[1]}</h2><button aria-label="Fechar" onclick="end15()">×</button></div><div id="panel15"></div><p id="msg15" role="status"></p></div>`;
- d.showModal();d.scrollTop=0;({calendar:calendar15,stock:stock15,photos:photos15,community:community15})[id]();
+ d.showModal();d.scrollTop=0;({calendar:calendar15,stock:stock15,photos:photos15})[id]();
 }
 byId('journeyDialog').oncancel=e=>{e.preventDefault();end15()};
 function calendar15(){
@@ -126,32 +127,4 @@ async function photos15(){
   });
  }draw();
  }catch{msg.textContent='Álbum indisponível. Verifique o armazenamento do navegador.';f.hidden=true}
-}
-async function community15(args={}){
- const n=++epoch15,groups=['Rotina','Movimento','Receitas'],group=groups[group15],key=key15('groups'),follow=readList(key),joined=follow.includes(group);
- const days=new Set([...trackLog().map(x=>x.at.slice(0,10)),...getDiaryEntries().map(x=>x.date)].filter(Boolean)).size;
- const p=byId('panel15'),msg=byId('msg15');msg.textContent='';
- p.innerHTML=`<h3>Minhas conquistas</h3><p>${days} dia(s) com registros no Diário. Cada data conta uma vez, mesmo com pausas.</p>
- <div class="awards15">${[1,3,7,30].map(d=>`<span class="${days>=d?'earned15':''}">${days>=d?'★':'☆'} ${d}d</span>`).join('')}</div>
- <h3>Grupos</h3><div class="row15">${groups.map((g,i)=>`<button aria-pressed="${group15===i}" onclick="group15=${i};community15()">${g}</button>`).join('')}</div>
- <p>${remote?'Mensagens aprovadas aparecem para outros membros PRO.':'Espaço local. Só este perfil neste navegador vê as mensagens.'} Evite dados pessoais, prescrições e orientações de dose.</p>
- <div class="row15"><small>Seguindo aqui · ${esc(follow.join(', '))||'nenhum grupo'}</small><button id="join15">${joined?'Deixar de seguir':'Seguir grupo'}</button></div>
- <form id="post15" ${joined?'':'hidden'}><label>Mensagem para ${group}<textarea required maxlength="500"></textarea></label><button class="dc-button" disabled>${remote?'Enviar para moderação':'Salvar mensagem local'}</button></form><div id="feed15">Carregando…</div>`;
- byId('join15').onclick=()=>{if(current15(n)){persist(key,joined?follow.filter(g=>g!==group):[...follow,group]);community15()}};
- const form=byId('post15'),feed=byId('feed15');
- try{
- let posts;
- if(remote)posts=await api('community',{group,...args});
- else{
-  const k=key15('posts.'+group);posts=readList(k);
-  if(args.body)posts.unshift({id:crypto.randomUUID(),body:args.body,created:new Date().toISOString(),own:true,approved:true});
-  if(args.remove)posts=posts.filter(x=>x.id!==args.remove);
-  persist(k,posts);
- }
- if(!current15(n))return;
- form.querySelector('button').disabled=false;
- form.onsubmit=e=>{e.preventDefault();const body=form.querySelector('textarea').value.trim();if(body&&current15(n))community15({body})};
- feed.innerHTML=posts.map((r,i)=>`<div class="entry15"><small>${r.own?'Você':'Participante'} · ${shortDate(r.created)}${r.approved?'':' · Em análise'}</small><p>${esc(r.body)}</p>${r.own?`<button data-post="${i}">Excluir mensagem</button>`:''}</div>`).join('')||'<p>Ainda não há mensagens neste grupo.</p>';
- feed.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(current15(n)&&confirm('Excluir mensagem?'))community15({remove:posts[b.dataset.post].id})});
- }catch{if(current15(n)){feed.textContent='Não foi possível atualizar o grupo. Confira a conexão e recarregue o grupo.'}}
 }

@@ -7,7 +7,10 @@ let member=null,offerBusiness=false,accountBusiness=false,planChoice='annual',bu
 const isBusiness=()=>member?.kind==='professional';
 const isTrial=()=>member?.kind==='personal'&&Date.parse(member.trialUntil)>Date.now();
 const paid=()=>member?.active===true&&Date.parse(member.paidUntil)>Date.now();
-const entitled=()=>member?.kind==='personal'&&(member.id==='italo'||paid()||isTrial());
+const kingEmail='teste2@dosecerta.app';
+const secondTester=()=>({id:'king-test',name:'Marina Lima',email:kingEmail,kind:'personal'});
+const testProfile=id=>!remote&&['italo','king-test'].includes(id);
+const entitled=()=>member?.kind==='personal'&&(testProfile(member.id)||paid()||isTrial());
 const shortDate=value=>new Date(value).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
 const visible=(id,show)=>{byId(id).hidden=!show;byId(id).classList.toggle('hidden',!show)};
 function stored(key,storage=localStorage){try{return JSON.parse(storage.getItem(key)||'null')}catch{return null}}
@@ -18,7 +21,7 @@ function profileName(){return member?.id==='italo'?'Ítalo Mortari':member?.name
 function accountStatus(){
  if(!member)return 'Visitante · acesso gratuito';
  if(isBusiness())return paid()?'Profissional · mensalidade em dia':'Conta profissional';
- if(member.id==='italo')return 'Dose Certa PRO';
+ if(testProfile(member.id))return 'Dose Certa PRO';
  if(paid())return 'PRO '+(member.plan==='annual'?'anual':'mensal')+' · até '+shortDate(member.paidUntil);
  if(isTrial())return 'PRO grátis até '+shortDate(member.trialUntil);
  return 'Período gratuito encerrado';
@@ -47,6 +50,7 @@ function initAccounts(){
    }
    if(saved)refreshMember(true);
  }
+ else if(saved?.email===kingEmail)setMember(secondTester());
  else if(saved?.email===DEMO_EMAIL||(!saved&&old?.email===DEMO_EMAIL&&old.role==='pro')){
    setMember(italo());persist(sessionKey,{email:DEMO_EMAIL},sessionStorage);
  }else if(saved?.email)setMember(stored(memberKey+saved.email));
@@ -146,7 +150,7 @@ function setAccountMode(mode){
  byId('accountRegisterTab').textContent=accountBusiness?'Criar conta':'Criar perfil PRO';
  byId('accountRegisterTab').setAttribute('aria-pressed',String(registration));byId('accountLoginTab').setAttribute('aria-pressed',String(!registration));
  visible('accountNameWrap',mode!=='login');byId('accountName').required=mode!=='login';
- byId('accountName').readOnly=member?.id==='italo';
+ byId('accountName').readOnly=testProfile(member?.id);
  byId('accountEmail').readOnly=editing;
  byId('accountPassword').parentElement.hidden=editing;byId('accountPassword').disabled=editing;
  byId('accountPassword').autocomplete=registration?'new-password':'current-password';
@@ -189,7 +193,7 @@ async function handleOptionalAccount(e){
    if(edit){
      if(!entitled())throw Error('Entre em uma conta PRO ativa.');
      user=remote?await api('rename',{name}):{...member,name};
-     if(!remote&&member.id!=='italo')persist(memberKey+email,user);
+     if(!remote&&!testProfile(member.id))persist(memberKey+email,user);
    }else if(remote){
      const token=await authenticate(email,password,reg?{name,kind,plan:planChoice}:null);
      if(!token){
@@ -203,13 +207,14 @@ async function handleOptionalAccount(e){
    }else{
      const found=stored(memberKey+email);
      if(reg){
-       if(found||email===DEMO_EMAIL)throw Error('E-mail já cadastrado neste aparelho. Entre com sua senha.');
+       if(found||email===DEMO_EMAIL||email===kingEmail)throw Error('E-mail já cadastrado neste aparelho. Entre com sua senha.');
        if(!crypto.subtle)throw Error('Abra o app por HTTPS para criar o perfil.');
        const salt=crypto.randomUUID();
        user={id:crypto.randomUUID(),email,name,kind,salt,hash:await derive(password,salt),plan:accountBusiness?'network':planChoice,trialUntil:accountBusiness?null:new Date(Date.now()+7*dayMs).toISOString()};
        persist(memberKey+email,user);
      }else{
        if(email===DEMO_EMAIL&&password==='DoseCerta2026!')user=italo();
+       else if(email===kingEmail&&password==='KingTeste2026!')user=secondTester();
        else if(found&&found.hash===await derive(password,found.salt))user=found;
        if(!user||user.kind!==kind)throw Error('Confira o e-mail, a senha e a área de acesso.');
      }
@@ -299,7 +304,7 @@ function authenticate(email,password,data){
 let pendingRefresh;
 async function api(action,args={}){
  const headers={'Content-Type':'application/json',apikey:config.publishableKey};
- if(action!=='directory'){
+ if(action!=='directory'&&action!=='feedPublic'){
    let t=stored(sessionKey,sessionStorage);if(!t)throw Error('Entre novamente na conta.');
    if(Date.now()+60000>=t.until){
      const old=t.refresh;

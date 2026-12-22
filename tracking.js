@@ -13,7 +13,7 @@ const time14=t=>date14(t)+' · '+t.slice(11,16);
 const delta14=n=>(n>0?'+':'')+fmt14(n);
 const fieldTitle=k=>bioFields[k][0]+' ('+bioFields[k][1]+')';
 const getExams=()=>trackLog().filter(x=>x.kind==='bio').reverse();
-function clearTracking(){end15();
+function clearTracking(){end15();closeReportModal();
  byId('trackDialog').close();byId('trackDialog').replaceChildren();trackOwner='';
  metric='weight';period=0;whichHistory='all';selectedExam=previousExam=savedMessage='';focusPoint=-1;
  byId('fullLog').open=false;
@@ -61,6 +61,7 @@ function trackerForm(kind,id=''){
  else form='<label>Sintoma<input name="symptom" required maxlength="80" placeholder="Ex. Náusea"></label><label>Intensidade · <output id="level14"></output>/10<input type="range" min="1" max="10" name="level" value="1"></label><p>1 indica a menor intensidade e 10, a maior.</p>';
  dlg.innerHTML='<form class="dc-card" id="record14"><div class="dc-sheet-head"><h2 id="trackTitle">'+(id?'Editar registro':kind==='dose'?'Registrar dose':labels14[kind])+'</h2><button type="button" aria-label="Fechar" onclick="byId(\'trackDialog\').close()">×</button></div><label>Data e hora<input type="datetime-local" name="at" required min="1900-01-01T00:00" max="'+local14()+'" value="'+local14()+'"></label>'+form+'<label>Observações (opcional)<textarea rows="2" name="note" maxlength="350"></textarea></label><p class="hint">Salvo apenas neste navegador. Use dados fictícios na conta compartilhada.</p><div class="foot14"><p id="trackError" role="alert"></p><button class="dc-button">'+(id?'Salvar alterações':'Salvar registro')+'</button></div></form>';
  const f=byId('record14'),el=f.elements;
+ if(kind==='bio')import16(f,dlg);
  for(const k of Object.keys(x))if(el.namedItem(k))el.namedItem(k).value=x[k];
  if(kind==='dose'){
    const setRoute=()=>{map15(el,id);
@@ -132,7 +133,7 @@ function compare14(){
  if(!exams.length){out.innerHTML='<p style="margin-top:9px">Transcreva o laudo da balança ou da clínica. Com dois exames, você pode comparar os resultados.</p>';return}
  const a=exams.find(x=>x.id===selectedExam)||exams[0],others=exams.filter(x=>x.at<a.at);
  const b=others.find(x=>x.id===previousExam)||others[0];
- const choose=(arr,selected,action,label)=>`<label>${label}<select onchange="${action};compare14()">${arr.map(x=>`<option value="${x.id}" ${x===selected?'selected':''}>${time14(x.at)}</option>`).join('')}</select></label>`;
+ const choose=(arr,selected,action,label)=>`<label>${label}<select onchange="${esc(action)};compare14()">${arr.map(x=>`<option value="${x.id}" ${x===selected?'selected':''}>${time14(x.at)}</option>`).join('')}</select></label>`;
  const keys=Object.keys(bioFields).filter(k=>a[k]!=null||b?.[k]!=null);
  out.innerHTML='<div style="margin:10px 0">'+choose(exams,a,'selectedExam=this.value;previousExam=""','Exame selecionado')+(b?choose(others,b,'previousExam=this.value','Comparar com'):'')+'</div>'+
  [a,b].filter(x=>x?.source).map(x=>'<p>'+date14(x.at)+' · '+esc(x.source)+'</p>').join('')+

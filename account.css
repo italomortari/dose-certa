@@ -51,7 +51,7 @@ header{gap:6px}
 @media(max-width:419px){.dc-nav button[data-tab=medicamentos] span{font-size:0}.dc-nav button[data-tab=medicamentos] span:after{content:"Medic.";font-size:9px}}
 @media(max-width:359px){.dc-sheet .dc-card{padding:14px}.prices button{padding:10px 7px}.prices small{font-size:10px}header #userGreeting{max-width:105px}}
 .brand-symbol{width:36px;height:36px;overflow:hidden;flex:none;position:relative;border-radius:10px}
-.brand-symbol img{position:absolute;width:117px;height:117px;max-width:none;top:-39px;left:-8px}
+.brand-symbol img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 #homeHeading{overflow-wrap:anywhere}
 #homeStats>div{padding:10px 7px}
 #homeStats span{display:block;line-height:1.4}

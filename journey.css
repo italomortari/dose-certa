@@ -1,4 +1,3 @@
-#capi{flex:none;width:98px;transition:transform .2s}#capi:active{transform:rotate(8deg)}#capiText{font-size:13px;background:#ffffff22;padding:12px;border-radius:14px;margin-top:10px}
 .dock15,.pair15,.awards15{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
 .dock15 button,.row15 button,.entry15 button,.pair15 button,.awards15 span{color:#602598;background:#f4effc;font-size:12px;font-weight:700;padding:9px;border-radius:13px;min-height:38px}
 .dock15 button{display:flex;align-items:center;text-align:left;gap:10px;padding:13px;background:white;border:1px solid #e9def6;font-size:14px;box-shadow:0 4px 12px #3c165609}

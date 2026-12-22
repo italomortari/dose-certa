@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#6830A8" />
   <meta name="description" content="Dose Certa: informação, orientação e cuidado sobre medicamentos para controle de peso." />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="./icons/logo-dose-certa.svg" type="image/svg+xml"><link rel="stylesheet" href="./king.css"><link rel="preload" href="./icons/king-poses.webp" as="image">
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
 
   <!-- Fontes seguras do Google Fonts -->
@@ -244,8 +245,10 @@
   <link href="./account.css" rel="stylesheet">
   <script src="./config.js"></script>
 <link rel="stylesheet" href="./tracking.css"><link rel="stylesheet" href="./journey.css">
-</head>
+<style>.brand-symbol.brand19 img{position:static;width:100%;height:100%;object-fit:contain}</style></head>
 <body>
+  <button type="button" id="kingCover" aria-label="Abrir Dose Certa" onclick="this.remove()"><img src="./icons/icon-192.png" alt=""><strong>Dose Certa</strong><span>Seu cuidado, no seu ritmo.</span><i class="king-pose" data-pose="1" aria-hidden="true"></i></button>
+  <script>setTimeout(()=>document.getElementById('kingCover')?.remove(),2000)</script>
 
   <!-- Acesso opcional: o app abre diretamente em modo visitante -->
   <dialog class="dc-sheet" id="accountModal" aria-labelledby="accountModalTitle">
@@ -303,22 +306,12 @@
       <p class="fine localOnly">Cobranças e publicação de perfis não estão disponíveis neste aparelho.</p>
     </div>
   </dialog>
-  <!-- MODAL RELATÓRIO MÉDICO (PRO) -->
-  <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between mb-2">
-        <h3 class="text-base font-extrabold text-slate-900">Relatório Médico (PRO)</h3>
-        <button onclick="closeReportModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">&times;</button>
-      </div>
-      <p class="text-[11px] text-slate-500 mb-3">Pronto para mostrar ao seu endocrinologista ou gastroenterologista.</p>
-      <textarea id="medicalReportText" readonly class="w-full flex-1 min-h-[220px] p-3 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-800 leading-relaxed nice-scroll mb-3"></textarea>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="copyMedicalReport()" class="py-2.5 rounded-xl bg-brand text-white text-xs font-bold">Copiar texto</button>
-        <button onclick="window.print()" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Imprimir / PDF</button>
-      </div>
-    </div>
-  </div>
-
+<div id="reportModal" hidden role="dialog" aria-modal="true" aria-label="Relatório">
+<section><div class="row15"><b>Relatório de acompanhamento</b><button onclick="closeReportModal()" aria-label="Fechar">×</button></div>
+<div class="filters16"><select id="days16" aria-label="Período" onchange="render16()"><option value="0">Todo o histórico</option><option value="7">7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select>
+<label><input type="checkbox" id="notes16" onchange="render16()"> Incluir notas</label></div>
+<article id="paper16"></article><textarea hidden id="medicalReportText"></textarea>
+<footer><button id="copy16" onclick="copyMedicalReport()">Copiar texto</button><button onclick="window.print()">Imprimir / PDF</button></footer></section></div>
   <!-- MODAL DE EMERGÊNCIA MÉDICA -->
   <div id="emergencyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border-2 border-risk-red">
@@ -348,7 +341,7 @@
     <!-- CABEÇALHO FIXO -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/70 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="brand-symbol" aria-hidden="true"><img src="./icons/icon-192.png" alt=""></div>
+        <div class="brand-symbol brand19" aria-hidden="true"><img src="./icons/logo-dose-certa.svg" width="36" height="36" alt=""></div>
         <svg id="headerLogoFallback" class="hidden w-9 h-9 rounded-xl shrink-0 shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone Dose Certa">
           <defs>
             <linearGradient id="dcIconGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
@@ -403,11 +396,11 @@
     <main class="px-4 pt-4">
 
       <!-- ==================== ABA 1: INÍCIO ==================== -->
-      <section id="tab-home" class="tab-panel active space-y-4">
+      <section id="tab-feed" class="tab-panel"></section><section id="tab-home" class="tab-panel active space-y-4">
         <!-- PAINEL PESSOAL — visão geral do usuário -->
         <div class="rounded-3xl p-5 text-white shadow-card" style="background:linear-gradient(135deg,#24104d,#5634a1 62%,#7659c8)">
-          <div class="flex items-center justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-purple-200 font-bold">Dose Certa • seu espaço</p><h2 id="homeHeading" class="text-2xl font-extrabold mt-1">Seu cuidado, no seu ritmo.</h2><p id="homeCaption" class="text-xs text-purple-100 mt-1">Informação, acompanhamento e escolhas conscientes.</p></div><button id="capi" onclick="mascot15()" aria-label="Dicas da Capi"><img src="./icons/capi.png" alt="Capi"></button></div>
-          <p hidden id="capiText" role="status"></p><div id="homeStats" hidden class="grid grid-cols-3 gap-2 mt-5"><div class="rounded-2xl bg-white/10 p-3"><span class="text-[10px] text-purple-100">Registros</span><b id="homeDiaryCount" class="block text-xl">0</b></div><div class="rounded-2xl bg-white/10 p-3"><span class="text-[10px] text-purple-100">Metas ativas</span><b id="homeGoalCount" class="block text-xl">0</b></div><div class="rounded-2xl bg-white/10 p-3"><span class="text-[10px] text-purple-100">Lembretes</span><b id="homeReminderCount" class="block text-xl">0</b></div></div>
+          <div class="flex items-center justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest text-purple-200 font-bold">Dose Certa • seu espaço</p><h2 id="homeHeading" class="text-2xl font-extrabold mt-1">Seu cuidado, no seu ritmo.</h2><p id="homeCaption" class="text-xs text-purple-100 mt-1">Informação, acompanhamento e escolhas conscientes.</p></div><button id="king" onclick="mascot15()" aria-label="Ver próxima dica do King" aria-controls="kingText"><span class="king-pose" data-pose="0" aria-hidden="true"></span><small>Dicas do King</small></button></div>
+          <p hidden id="kingText" role="status"></p><div id="homeStats" hidden class="grid grid-cols-3 gap-2 mt-5"><div class="rounded-2xl bg-white/10 p-3"><span class="text-[10px] text-purple-100">Registros</span><b id="homeDiaryCount" class="block text-xl">0</b></div><div class="rounded-2xl bg-white/10 p-3"><span class="text-[10px] text-purple-100">Metas ativas</span><b id="homeGoalCount" class="block text-xl">0</b></div><div class="rounded-2xl bg-white/10 p-3"><span class="text-[10px] text-purple-100">Lembretes</span><b id="homeReminderCount" class="block text-xl">0</b></div></div>
           <button id="homeMain" onclick="switchTab('diario')" class="mt-4 w-full rounded-xl bg-white text-violet-900 font-extrabold text-sm py-3">Abrir meu Diário de acompanhamento →</button>
           <button id="homeAccountCTA" onclick="handleHomeAccount()" class="mt-2 w-full rounded-xl border border-white/30 bg-white/10 text-white font-bold text-xs py-2.5">Entrar ou criar perfil PRO</button>
         </div>
@@ -748,7 +741,7 @@
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-slate-900">Novo registro</h3>
             <button type="button" onclick="openReportModal()" class="px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-extrabold hover:bg-amber-100 transition">
-              📄 Gerar Relatório Médico (PRO)
+              📄 Relatório de acompanhamento
             </button>
           </div>
 
@@ -775,7 +768,7 @@
                 <option value="Tirzepatida">Tirzepatida</option>
                 <option value="Semaglutida">Semaglutida</option>
                 <option value="Liraglutida">Liraglutida</option>
-                <option value="Sem medicamento">Sem medicamento</option>
+                <option value="Sem medicamento" selected>Sem medicamento</option>
               </select>
             </div>
           </div>
@@ -790,7 +783,7 @@
               <option value="Coxa (direita)">Coxa (direita)</option>
               <option value="Braço (esquerdo)">Braço (esquerdo)</option>
               <option value="Braço (direito)">Braço (direito)</option>
-              <option value="Não apliquei hoje">Não apliquei hoje</option>
+              <option value="Não apliquei hoje" selected>Não apliquei hoje</option>
             </select>
           </div>
 
@@ -801,11 +794,11 @@
             </div>
             <div>
               <label class="text-[11px] font-bold text-slate-600 block mb-1">Peso (kg)</label>
-              <input id="dWeight" type="number" step="0.1" required placeholder="Ex: 82.4" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
+              <input id="dWeight" type="number" min="0.01" step="0.01" required placeholder="Ex: 82.4" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
             </div>
             <div>
               <label class="text-[11px] font-bold text-slate-600 block mb-1">Músculo (%)</label>
-              <input id="dMuscle" type="number" step="0.1" placeholder="Ex: 38.5" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
+              <input id="dMuscle" type="number" min="0" max="100" step="0.01" placeholder="Ex: 38.5" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
             </div>
           </div>
 
@@ -816,22 +809,22 @@
             </div>
             <div>
               <label class="text-[11px] font-bold text-slate-600 block mb-1">Água (litros/dia)</label>
-              <input id="dWater" type="number" step="0.1" placeholder="Ex: 2.5" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
+              <input id="dWater" type="number" step="0.01" min="0" oninput="byId('waterCounterDisplay').textContent=(Number(this.value)||0).toFixed(2).replace('.',',')+' L'" placeholder="Ex: 2.5" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="text-[11px] font-bold text-slate-600 block mb-1">Cintura (cm)</label>
-              <input id="dWaist" type="number" step="0.5" placeholder="Ex: 90" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
+              <input id="dWaist" min="0.1" type="number" step="0.1" placeholder="Ex: 90" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
             </div>
             <div>
               <label class="text-[11px] font-bold text-slate-600 block mb-1">Quadril (cm)</label>
-              <input id="dHip" type="number" step="0.5" placeholder="Ex: 104" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
+              <input id="dHip" min="0.1" type="number" step="0.1" placeholder="Ex: 104" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
             </div>
             <div>
               <label class="text-[11px] font-bold text-slate-600 block mb-1">Altura (cm)</label>
-              <input id="dHeight" type="number" step="1" placeholder="Ex: 170" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
+              <input id="dHeight" min="0.1" type="number" step="0.1" placeholder="Ex: 170" class="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs outline-none focus:border-brand" />
             </div>
           </div>
 
@@ -1042,7 +1035,7 @@
     </main>
 
     <!-- NAVEGAÇÃO INFERIOR FIXA -->
-<nav class="dc-nav" aria-label="Navegação principal"><button type="button" onclick="switchTab('home')" data-tab="home" class="nav-btn text-brand" aria-current="page"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button><button type="button" onclick="switchTab('medidor')" data-tab="medidor" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.3 1.3 0 0 0 1.2 2h13.6a1.3 1.3 0 0 0 1.2-2L14 9V3M8 14h8M7 17h3M14 18h3"/></svg><span>Medidor</span></button><button type="button" onclick="switchTab('guia')" data-tab="guia" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 7v14M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Guia</span></button><button type="button" onclick="switchTab('diario')" data-tab="diario" class="nav-btn"><span class="dc-diary-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 2v4M16 2v4M4 9h16m-12 6 3 3 5-5"/></svg></span><span>Diário</span></button><button type="button" onclick="switchTab('medicamentos')" aria-label="Medicamentos" data-tab="medicamentos" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m8.5 14.5 7-7"/><path d="M6 18.5a5 5 0 0 1-.5-7.5l5.5-5.5a5 5 0 0 1 7.5 7L13 19a5 5 0 0 1-7-.5Z"/></svg><span>Medicamentos</span></button><button type="button" onclick="switchTab('profissionais')" data-tab="profissionais" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg><span>Rede</span></button><button type="button" onclick="openMenu()" data-tab="menu" class="nav-btn" id="moreMenuBtn" aria-controls="moreMenu" aria-expanded="false"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Mais</span></button></nav>
+<nav class="dc-nav" aria-label="Navegação principal"><button type="button" onclick="switchTab('home')" data-tab="home" class="nav-btn text-brand" aria-current="page"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button><button type="button" onclick="switchTab('medidor')" data-tab="medidor" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10a1.3 1.3 0 0 0 1.2 2h13.6a1.3 1.3 0 0 0 1.2-2L14 9V3M8 14h8M7 17h3M14 18h3"/></svg><span>Medidor</span></button><button type="button" onclick="switchTab('feed')" data-tab="feed" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17-4ZM8 10h8m-8 4h5"/></svg><span>Feed</span></button><button type="button" onclick="switchTab('diario')" data-tab="diario" class="nav-btn"><span class="dc-diary-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 2v4M16 2v4M4 9h16m-12 6 3 3 5-5"/></svg></span><span>Diário</span></button><button type="button" onclick="switchTab('medicamentos')" aria-label="Medicamentos" data-tab="medicamentos" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m8.5 14.5 7-7"/><path d="M6 18.5a5 5 0 0 1-.5-7.5l5.5-5.5a5 5 0 0 1 7.5 7L13 19a5 5 0 0 1-7-.5Z"/></svg><span>Medicamentos</span></button><button type="button" onclick="switchTab('profissionais')" data-tab="profissionais" class="nav-btn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg><span>Rede</span></button><button type="button" onclick="openMenu()" data-tab="menu" class="nav-btn" id="moreMenuBtn" aria-controls="moreMenu" aria-expanded="false"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Mais</span></button></nav>
   </div>
 
 
@@ -1146,9 +1139,9 @@
     let menuReturnFocus=null;
     function switchTab(tabId) {
       const target=document.getElementById('tab-'+tabId);if(!target)return;
-      closeMenu(false);activeTab=tabId;
+      closeMenu(false);activeTab=tabId;social17.enter(tabId);
       document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));target.classList.add('active');
-      const direct=['home','medidor','guia','diario','medicamentos','profissionais'].includes(tabId)?tabId:'menu';
+      const direct=['home','medidor','feed','diario','medicamentos','profissionais'].includes(tabId)?tabId:'menu';
       document.querySelectorAll('.nav-btn').forEach(btn=>{
         const on=btn.dataset.tab===direct;btn.classList.toggle('text-brand',on);btn.classList.toggle('text-slate-400',!on);
         if(on)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
@@ -1223,51 +1216,16 @@
       const show=(id,on)=>{const el=byId(id);if(el){el.classList.toggle('hidden',!on);if(['diarioContentWrap','journeyWrap','remindersContent'].includes(id))el.inert=!on;}};
       show('proHeaderBadge',isProActive);show('diarioProBanner',!isProActive);show('diarioContentWrap',isProActive);
       show('journeyWrap',isProActive);show('remindersProBanner',!isProActive);show('remindersContent',isProActive);
-      paintAccount();
-      if(!isProActive)clearTracking();
-      if(isProActive){if(!byId('dDate').value)byId('dDate').value=new Date().toISOString().slice(0,10);if(!byId('reminderDate').value)byId('reminderDate').value=new Date().toISOString().slice(0,10);renderDiary();renderGoals();renderReminders();}
+      paintAccount();social17.sync();
+      if(!isProActive){clearTracking();closeEmergencyModal();byId('emergencyText').textContent='';byId('reminderDate').value=day15();byId('reminderRepeat').value='once';for(const id of ['goalStart','goalTarget','goalDate','goalUnit','goalType']){const el=byId(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''}}
+      if(isProActive){if(!byId('dDate').value)byId('dDate').value=day15();if(!byId('reminderDate').value)byId('reminderDate').value=day15();renderDiary();renderGoals();renderReminders();}
       else{for(const id of ['diaryList','tracking','goalList','reminderList'])byId(id).replaceChildren();byId('reminderPermissionStatus').textContent='';for(const id of ['reminderTitle','reminderTime','goalTitle','goalStart','goalTarget','goalDate'])byId(id).value='';byId('diaryForm').reset();waterToday=0;byId('waterCounterDisplay').textContent='0,00 L';}
       updateHomePanel();
     }
 
-    function openReportModal() {
-      if (!entitled()) {
-        openProModal(false);
-        return;
-      }
-      const entries = getDiaryEntries();
-      const lines = [
-        'RELATÓRIO DE ACOMPANHAMENTO — DOSE CERTA PRO',
-        'Acompanhamento com o profissional de saúde responsável',
-        '------------------------------------------------------------',
-        ...trackingReport(),
-        ...entries.map(r =>
-          `${formatDateBR(r.date)} | ${r.med} (${r.dose || '-'} mg) | Peso: ${r.weight}kg | Músculo: ${r.muscle || '-'}% | Local: ${r.site || '-'}${r.symptoms?.length ? ' | Sintomas: ' + r.symptoms.join(', ') : ''}`
-        ),
-        '------------------------------------------------------------',
-        'Aviso: registro informativo do paciente. Não substitui avaliação clínica.'
-      ];
-      document.getElementById('medicalReportText').value = lines.join('\n');
-      const m = document.getElementById('reportModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeReportModal() {
-      const m = document.getElementById('reportModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function copyMedicalReport() {if(!requirePro())return;
-      const ta = document.getElementById('medicalReportText');
-      ta.select();
-      document.execCommand('copy');
-    }
-
     /* ================= CONTADOR DE ÁGUA ================= */
     function adjustWater(delta) {if(!requirePro())return;
-      waterToday = Math.max(0, Math.round((waterToday + delta) * 100) / 100);
+      waterToday = Math.max(0, Math.round((Number(byId('dWater').value||0) + delta) * 100) / 100);
       document.getElementById('waterCounterDisplay').textContent = waterToday.toFixed(2).replace('.', ',') + ' L';
       document.getElementById('dWater').value = waterToday.toFixed(2);
     }
@@ -1290,6 +1248,8 @@
 
     function saveDiaryEntry(e) {if(!requirePro()){e.preventDefault();return;}
       e.preventDefault();
+      if(byId('dDate').value>day15()){alert('Escolha hoje ou uma data anterior.');return}
+      if(byId('dMed').value==='Sem medicamento'&&(byId('dDose').value||byId('dSite').value!=='Não apliquei hoje')){alert('Confira o medicamento, a dose e o local informados.');return}
       const symptoms = Array.from(document.querySelectorAll('input[name="symptom"]:checked')).map(c => c.value);
 
       const entry = {
@@ -1320,8 +1280,8 @@
         openEmergencyModal('Você registrou um sinal de alerta grave (' + symptoms.join(', ') + '). Não espere passar sozinho: procure atendimento médico imediatamente.');
       }
 
-      document.getElementById('diaryForm').reset();
-      document.getElementById('dDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('diaryForm').reset();waterToday=0;byId('waterCounterDisplay').textContent='0,00 L';
+      document.getElementById('dDate').value = day15();
       byId('fullLog').open=false;renderDiary();
     }
 
@@ -1620,15 +1580,15 @@
 
   </script>
   <dialog class="dc-sheet" id="trackDialog" aria-labelledby="trackTitle"></dialog>
-  <dialog class="dc-sheet" id="journeyDialog" aria-labelledby="title15"></dialog><script src="./journey.js"></script><script src="./tracking.js"></script>
+  <dialog class="dc-sheet" id="journeyDialog" aria-labelledby="title15"></dialog><link rel="stylesheet" href="./feed.css"><script src="./feed.js"></script><script src="./journey.js"></script><script src="./tracking.js"></script><script src="./ocr/tesseract.min.js"></script><script src="./update.js"></script><link rel="stylesheet" href="./update.css">
   <script>
     // Boot inicial
     initAccounts();
     syncProUI();
-    document.getElementById('dDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('dDate').value = day15();
     renderMythCards();
     renderDiary();
-    document.getElementById('reminderDate').value = new Date().toISOString().slice(0,10);
+    document.getElementById('reminderDate').value = day15();
     renderReminders(); renderGoals(); updateHomePanel(); loadProfessionalDirectory(); checkReminders(); setInterval(checkReminders,15000);
   </script>
 </body>

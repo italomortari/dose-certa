@@ -1,0 +1,21 @@
+#king{width:clamp(98px,28vw,135px);flex:none;display:grid;place-items:center;gap:7px;color:white}
+#king small{font-size:10px;font-weight:700;background:#ffffff20;padding:5px 10px;border-radius:18px}
+#king:active{transform:scale(.96)}
+#kingText{font-size:13px;background:#ffffff1f;padding:12px;border-radius:14px;margin-top:10px}
+.king-pose{display:block;width:100%;aspect-ratio:1;background:url('./icons/king.webp') center/contain no-repeat;clip-path:polygon(42% 7%,61% 7%,75% 13%,94% 30%,89% 57%,75% 60%,91% 91%,90% 100%,15% 100%,4% 71%,2% 47%,14% 42%,10% 28%,30% 12%)}
+.king-pose[data-pose="1"],.king-pose[data-pose="2"],.king-pose[data-pose="3"]{background-image:url('./icons/king-poses.webp');background-size:280% auto}
+.king-pose[data-pose="1"]{background-position:0% 52%;clip-path:polygon(4% 3%,90% 3%,94% 61%,88% 100%,8% 100%)}
+.king-pose[data-pose="2"]{background-position:49% 46%;clip-path:polygon(14% 0%,95% 0%,95% 42%,88% 49%,98% 91%,91% 99%,77% 92%,69% 98%,54% 92%,39% 99%,3% 81%,4% 63%,20% 57%)}
+.king-pose[data-pose="3"]{background-position:100% 62%;clip-path:polygon(3% 48%,20% 26%,66% 17%,93% 35%,100% 76%,8% 81%)}
+#kingCover{display:none}
+@media(display-mode:standalone),(display-mode:fullscreen){
+ #kingCover{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 55%,#7939a7,#3c1566 65%,#270848);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;overflow:hidden;animation:kingExit .25s 1.45s forwards}
+ #kingCover strong{font-size:clamp(31px,9vw,48px);letter-spacing:-1.5px;line-height:1.2}
+ #kingCover span{font-size:14px;color:#eedffb;margin:7px 0 4vh}
+ #kingCover .king-pose{width:min(70vw,40vh,320px)}
+ #kingCover:before,#kingCover:after{content:'✦';position:absolute;font-size:30px;color:#ffc551;left:11%;top:38%}
+ #kingCover:after{left:auto;right:12%;top:68%;font-size:22px}
+ #kingCover img{width:min(18vw,10vh,86px);margin-bottom:12px}
+}
+@keyframes kingExit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#kingCover{animation-duration:0s;animation-delay:.65s}}
