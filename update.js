@@ -43,7 +43,7 @@ function import16(f,dlg){
    canvas.width=bitmap.width*scale;canvas.height=bitmap.height*scale;
    const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
    if(closed)return;
-   const url=x=>new URL('./ocr/'+x,location.href).href;
+   const url=x=>new URL('./'+x,location.href).href;
    worker=await Tesseract.createWorker('por',1,{workerPath:url('worker.min.js'),corePath:url('tesseract-core-lstm.wasm.js'),langPath:url(''),workerBlobURL:false,cacheMethod:'none',errorHandler:()=>{}});
    if(closed)return;
    await worker.setParameters({tessedit_pageseg_mode:'6'});

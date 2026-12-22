@@ -2,17 +2,12 @@ const tools15=[['calendar','Calendário','Datas e registros','calendar-days'],['
 const glyphs15=['M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4 M9 15h1 M14 15h1','M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 4l9 5','M6 3h15v14H6z M3 7v14h14 M6 14l5-5 4 4 3-3 3 3 M16 7h.2','M3 20v-2a6 5 0 0 1 12 0v2 M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M16 4a3 3 0 0 1 0 6 M17 13q5 1 4 7'];
 const dock15=()=>'<div class="dock15">'+tools15.map(([id,name,detail],i)=>`<button onclick="open15('${id}')"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.85"><path d="${glyphs15[i]}"/></svg><span>${name}<small>${detail}</small></span></button>`).join('')+'</div>';
 const day15=()=>local14().slice(0,10);
-let selected15='',group15=0,epoch15=0,owner15='',urls15=[],kingIndex=0;
+let selected15='',group15=0,epoch15=0,owner15='',urls15=[];
 const key15=part=>'dc15.'+part+'.'+owner15;
-function mascot15(){
- const messages=['Oi, sou o King! Toque em mim para ver outras dicas.','No Diário, toque em + Exame para acompanhar a bioimpedância.','O calendário reúne seus registros e os lembretes agendados.','Em Fotos, escolha duas datas para comparar seus registros.'];
- byId('king').querySelector('.king-pose').dataset.pose=String((kingIndex+1)%4);
- const el=byId('kingText');el.hidden=false;el.textContent=messages[kingIndex++%messages.length];
-}
 function release15(){urls15.forEach(u=>URL.revokeObjectURL(u));urls15=[]}
 function end15(){
  epoch15++;release15();owner15='';const dialog=byId('journeyDialog');dialog.close();dialog.replaceChildren();
- byId('kingText').hidden=true;
+
 }
 function current15(n){return n===epoch15&&entitled()&&member.id===owner15&&byId('journeyDialog').open}
 function open15(id){if(id==='community')return switchTab('feed');

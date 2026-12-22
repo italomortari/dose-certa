@@ -48,7 +48,7 @@ async function send(p={op:'read'}){
 const btn=(a,label,text,active=false)=>`<button type="button" data-do="${a}" aria-label="${label}" aria-pressed="${!!active}">${text}</button>`;
 function card(x,reply=false){
  const children=data.posts.filter(r=>r.parent===x.id),count=data.posts.filter(r=>r.root===x.id).length;
- return `<article class="${reply?'reply17':'post17'}" data-index="${data.posts.indexOf(x)}"><div class="line17"><div class="avatar17">${x.team?'<img src="./icons/king.webp" alt="">':ownPic(x.avatar)?'<img src="'+x.avatar+'" alt="">':esc(x.name.slice(0,1).toUpperCase())}</div>
+ return `<article class="${reply?'reply17':'post17'}" data-index="${data.posts.indexOf(x)}"><div class="line17"><div class="avatar17">${x.team?'<img src="./v21-king.webp" alt="">':ownPic(x.avatar)?'<img src="'+x.avatar+'" alt="">':esc(x.name.slice(0,1).toUpperCase())}</div>
  <div class="identity17"><b>${esc(x.name)}${x.badge?' · ✓ '+esc(x.badge):''}</b><small>${!x.approved?'Em análise · ':''}${x.team?'Equipe':new Date(x.created).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})} · ${esc(x.topic)}</small></div>
  ${!x.own&&x.handle?btn('follow','Seguir perfil',x.following?'Seguindo':'+ Seguir',x.following):''}</div>
  ${x.bio?'<details><summary>Sobre o perfil</summary>'+esc(x.bio)+'</details>':''}
